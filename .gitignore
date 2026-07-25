@@ -1,0 +1,21 @@
+# environments
+.venv/
+venv/
+
+# python artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# data & training artifacts (kept out of git, structure kept via .gitkeep)
+data/raw/*
+data/processed/*
+models/*
+outputs/plots/*
+outputs/predictions/*
+outputs/tensorboard/
+!**/.gitkeep
+
+# os
+.DS_Store

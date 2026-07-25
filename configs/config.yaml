@@ -1,0 +1,49 @@
+# Central configuration — every knob for the pipeline lives here.
+# All paths are relative to the project root.
+
+seed: 42
+
+data:
+  raw_dir: data/raw
+  processed_dir: data/processed
+  # train.csv has ~125M rows. These filters keep the pipeline tractable on a
+  # laptop; set them to null to use the full dataset (needs a big machine).
+  start_date: "2016-01-01"
+  top_n_items: 200        # keep the N best-selling items (null = all)
+  stores: null            # optional list of store_nbr to keep (null = all)
+
+features:
+  lags: [1, 7, 14, 28]
+  rolling_mean_windows: [7, 14]
+  rolling_std_windows: [7]
+
+model:
+  rnn_type: gru           # lstm | gru
+  sequence_length: 28
+  hidden_size: 128
+  num_layers: 2
+  dropout: 0.2
+  embedding_dim: 16       # per categorical feature; vocab sizes inferred from data
+
+training:
+  batch_size: 512
+  epochs: 30
+  # windows sampled per epoch (the full train set has ~5M windows; sampling
+  # keeps epochs short so early stopping can do its job)
+  samples_per_epoch: 1000000
+  learning_rate: 1.0e-3
+  weight_decay: 1.0e-5
+  grad_clip: 1.0
+  early_stopping_patience: 5
+  scheduler_factor: 0.5   # ReduceLROnPlateau
+  scheduler_patience: 2
+  val_days: 30            # last N days of data form the validation split
+  # 0 = load in the main process; sample fetch is two numpy slices, and macOS
+  # spawn-based workers would each pickle the ~350 MB feature arrays
+  num_workers: 0
+
+paths:
+  models_dir: models
+  plots_dir: outputs/plots
+  predictions_dir: outputs/predictions
+  tensorboard_dir: outputs/tensorboard

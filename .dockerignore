@@ -1,0 +1,18 @@
+# big raw files not needed at serve time
+data/raw/train.csv
+data/raw/test.csv
+data/raw/sample_submission.csv
+data/raw/transactions.csv
+data/raw/oil.csv
+data/processed/features.parquet
+
+outputs/tensorboard/
+notebooks/
+tests/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.git/
+.DS_Store
